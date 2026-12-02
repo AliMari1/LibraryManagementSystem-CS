@@ -1,23 +1,17 @@
-function App() {
-  return (
-    <div className="app">
-      {/* Background Video */}
-      <video
-        className="background-video"
-        src="/BookShelfAnimation.mp4"
-        autoPlay
-        loop
-        muted
-        playsInline
-      />
+import Header from "./Header.jsx"
+import Footer from "./Footer.jsx"
+import Card from "./Card.jsx"
 
-      {/* Your actual content goes here (on top of the video) */}
-      <div className="content">
-        <h1>Library Management System</h1>
-        {/* rest of your app */}
-      </div>
-    </div>
+
+function App () {
+
+  return(
+    <>
+      <Header/>
+      <Footer/>
+      <Card/>
+    </>
   );
 }
 
-export default App;
+export default App
