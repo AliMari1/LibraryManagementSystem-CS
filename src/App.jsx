@@ -1,28 +1,28 @@
 import Header from './Header.jsx'
 import Footer from './Footer.jsx'
 import Card from './Card.jsx'
-import AddBookButton from './AddBookButton.jsx';
-import { useState } from 'react';
+import AddBook from './Buttons/AddBook.jsx'
+import RemoveBook from './Buttons/RemoveBook.jsx'
+import FindBook from './Buttons/FindBook.jsx'
+import FindAuthor from './Buttons/FindAuthor.jsx'
+import MainPage from './MainPage.jsx'
 
-
-function App () {
-
-  // Array of books
-  const [names, setNames] = useState([]);
-
-  function handleAddBook() {
-    setNames([...names, "new name"]);
-  }
-  
-
+function App() {
   return(
+
     <>
-      <Header/>
-      <Footer/>
-      <Card/>
-      <AddBookButton onAddBook={handleAddBook} />
+    <Header />
+    <Footer />
+    <Card />
+    <AddBook />
+    <RemoveBook />
+    <FindBook />
+    <FindAuthor />
+    <MainPage isLoggedIn={true} userName="Ali"/>
     </>
+
   );
+
 }
 
 export default App
