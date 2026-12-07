@@ -6,9 +6,11 @@ import RemoveBook from './Buttons/RemoveBook.jsx'
 import FindBook from './Buttons/FindBook.jsx'
 import FindAuthor from './Buttons/FindAuthor.jsx'
 import MainPage from './MainPage.jsx'
+import LoginSignUp from './login-signup-folder/LoginSignUp.jsx'
 
 function App() {
   return(
+
 
     <>
     <Header />
@@ -18,7 +20,8 @@ function App() {
     <RemoveBook />
     <FindBook />
     <FindAuthor />
-    <MainPage isLoggedIn={true} userName="Ali"/>
+    <MainPage isLoggedIn={true} userName="Ali" />
+    <LoginSignUp />
     </>
 
   );
