@@ -96,7 +96,7 @@ const Login = () => {
 
     return (
 
-        <div className="min-h-screen w-full bg-gradient-to-br from-violet-700 via-purple-500 to-cyan-400 flex items-center justify-center p-4">
+       <div className="w-full flex items-center justify-center p-4">
 
             {/* Login Card */}
             <div className="w-full max-w-[430px] bg-white/95 backdrop-blur-lg p-8 rounded-3xl shadow-2xl animate-fade-in">
