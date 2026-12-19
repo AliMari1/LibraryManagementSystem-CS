@@ -1,15 +1,18 @@
 
-import React from "react";
+import React, { useState } from "react";
 import NeonBookLogo from "../assets/NeonBookLogo.png";
 
 function NavBar() {
+
+    const [isMenuOpen, setIsMenuOpen] = useState(false);
+
     return (
-        <header className="relative w-full h-20 bg-[#08091f]/95 backdrop-blur-xl border-b border-violet-400/20 shadow-[0_5px_25px_rgba(139,92,246,0.15)]">
+        <header className="relative z-50 w-full h-20 bg-[#08091f]/95 backdrop-blur-xl border-b border-violet-400/20 shadow-[0_5px_25px_rgba(139,92,246,0.15)]">
 
             <div className="max-w-7xl mx-auto h-full flex items-center justify-between px-6 md:px-12">
 
                 {/* Logo */}
-                <a href="#" className="flex items-center flex-shrink-0">
+                <a href="NeonBookLogo" className="flex items-center flex-shrink-0">
                     <img
                         src={NeonBookLogo}
                         alt="Library Management System"
@@ -37,38 +40,92 @@ function NavBar() {
 
                 </div>
 
-                {/* Navigation Links */}
+                {/* Desktop Navigation */}
                 <nav className="hidden md:flex items-center gap-3 flex-shrink-0">
 
-                    <a
-                        href="#"
-                        className="px-5 py-2 rounded-full text-gray-300 hover:text-white hover:bg-purple-600/20 transition-all duration-300"
-                    >
+                    <a href="Home" className="px-5 py-2 rounded-full text-gray-300 hover:text-white hover:bg-purple-600/20 transition-all duration-300">
                         Home
                     </a>
 
-                    <a
-                        href="#"
-                        className="px-5 py-2 rounded-full text-gray-300 hover:text-white hover:bg-purple-600/20 transition-all duration-300"
-                    >
+                    <a href="Books" className="px-5 py-2 rounded-full text-gray-300 hover:text-white hover:bg-purple-600/20 transition-all duration-300">
+                        Books
+                    </a>
+
+                    <a href="About" className="px-5 py-2 rounded-full text-gray-300 hover:text-white hover:bg-purple-600/20 transition-all duration-300">
                         About
                     </a>
 
-                    <a
-                        href="#"
-                        className="px-5 py-2 rounded-full text-gray-300 hover:text-white hover:bg-purple-600/20 transition-all duration-300"
-                    >
+                    <a href="Help" className="px-5 py-2 rounded-full text-gray-300 hover:text-white hover:bg-purple-600/20 transition-all duration-300">
                         Help
                     </a>
 
                 </nav>
 
                 {/* Mobile Menu Icon */}
-                <i className="bx bx-menu md:hidden block text-4xl text-white cursor-pointer"></i>
+                <button
+                    className="md:hidden text-4xl text-white hover:text-cyan-400 transition-colors duration-300"
+                    onClick={() => setIsMenuOpen(!isMenuOpen)}
+                    aria-label={isMenuOpen ? "Close menu" : "Open menu"}
+                    aria-expanded={isMenuOpen}
+                >
+                    <i className={`bx ${isMenuOpen ? "bx-x" : "bx-menu"}`}></i>
+                </button>
 
             </div>
 
-            {/* Purple / Cyan Accent */}
+            {/* Mobile Dropdown Menu */}
+            <div
+                className={`absolute md:hidden top-full left-0 w-full
+                bg-[#08091f]/98 backdrop-blur-xl
+                border-b border-violet-400/20
+                shadow-[0_10px_25px_rgba(139,92,246,0.2)]
+                flex flex-col items-center gap-2 py-5 px-6
+                transition-all duration-300 ease-in-out
+                ${isMenuOpen
+                    ? "opacity-100 translate-y-0 visible"
+                    : "opacity-0 -translate-y-3 invisible pointer-events-none"
+                }`}
+            >
+
+                <a
+                    href="Home"
+                    onClick={() => setIsMenuOpen(false)}
+                    className="w-full text-center py-3 rounded-xl text-gray-300 hover:text-white hover:bg-purple-600/20 transition-all duration-300"
+                >
+                    <i className="bx bx-home-alt mr-2"></i>
+                    Home
+                </a>
+
+                <a
+                    href="Books"
+                    onClick={() => setIsMenuOpen(false)}
+                    className="w-full text-center py-3 rounded-xl text-gray-300 hover:text-white hover:bg-purple-600/20 transition-all duration-300"
+                >
+                    <i className="bx bx-book mr-2"></i>
+                    Books
+                </a>
+
+                <a
+                    href="About"
+                    onClick={() => setIsMenuOpen(false)}
+                    className="w-full text-center py-3 rounded-xl text-gray-300 hover:text-white hover:bg-purple-600/20 transition-all duration-300"
+                >
+                    <i className="bx bx-info-circle mr-2"></i>
+                    About
+                </a>
+
+                <a
+                    href="Help"
+                    onClick={() => setIsMenuOpen(false)}
+                    className="w-full text-center py-3 rounded-xl text-gray-300 hover:text-white hover:bg-purple-600/20 transition-all duration-300"
+                >
+                    <i className="bx bx-help-circle mr-2"></i>
+                    Help
+                </a>
+
+            </div>
+
+            {/* Purple / Cyan  */}
             <div className="absolute bottom-0 left-0 h-[2px] w-full bg-gradient-to-r from-violet-700 via-purple-500 to-cyan-400 opacity-80"></div>
 
         </header>
