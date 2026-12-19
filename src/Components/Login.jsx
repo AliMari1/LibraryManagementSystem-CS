@@ -1,7 +1,8 @@
 
 import React, { useState } from "react";
 
-const Login = () => {
+const Login = ({ onLoginSuccess }) => {
+
     const [isLoginMode, setIsLoginMode] = useState(true);
 
     // Store accounts temporarily while the app is running
@@ -30,7 +31,7 @@ const Login = () => {
         e.preventDefault();
         setMessage("");
 
-        // CREATE ACCOUNT
+        // SIGN UP
         if (!isLoginMode) {
 
             // Check passwords
@@ -71,7 +72,6 @@ const Login = () => {
             setPassword("");
             setConfirmPassword("");
             setIsLoginMode(true);
-
         }
 
         // LOGIN
@@ -86,6 +86,10 @@ const Login = () => {
             if (foundAccount) {
                 setIsSuccess(true);
                 setMessage(`Welcome back, ${foundAccount.fullName}!`);
+
+                // Send the logged-in user to App.jsx
+                onLoginSuccess(foundAccount);
+
                 setPassword("");
             } else {
                 setIsSuccess(false);
